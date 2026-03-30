@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="topic">Flask App</div>
+        <div class="links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <button class="logout">Logout</button>
+        </div>
+    </div>
+
+    <div class="top-container">
+
+        <div class="content">
+            <h2>Welcome to your Dashboard</h2>
+            <p>
+                Manage your application efficiently with our powerful and easy-to-use interface.
+                You can add, view, update, and delete records seamlessly.
+            </p>
+
+            <div class="features">
+                <div class="feature-box">
+                    <h3>📊 Manage Data</h3>
+                    <p>Handle student or user records with full CRUD operations.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>⚡ Fast Performance</h3>
+                    <p>Experience smooth and quick interactions powered by Flask.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>🔐 Secure Access</h3>
+                    <p>Authentication system ensures your data is protected.</p>
+                </div>
+            </div>
+
+            <button class="btn-start">Get Started</button>
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="img-card">
+            <img src="laptops.jpg">
+        </div>
+
+    </div> 
+
+    <div class="card">
+        <div class="card1">
+            <h4>Total Users</h4>
+            <p>{{state.users}}</p>
+        </div>
+        <div class="card2">
+            <h4>New Orders</h4>
+            <p>{{state.orders}}</p>
+        </div>
+        <div class="card3">
+            <h4>Total Revenue</h4>
+            <p>{{state.revenue}}</p>
+        </div>
+        <div class="card4">
+            <h4>Server Status</h4>
+            <p>{{state.status}}</p>
+        </div>
+    </div>
+
+
+    <div class="down-container">
+        <h3>Recent Activities</h3>
+        <p>Latest updates on your application</p>
+
+        <table>
+            <tr>
+                <th>Timestamp</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Details</th>
+            </tr>
+
+            {% for act in activities %}
+            <tr>
+                <td>{{act.time}}</td>
+                <td>{{act.user}}</td>
+                <td>{{act.action}}</td>
+                <td>Performed action</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>
